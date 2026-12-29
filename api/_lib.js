@@ -5,7 +5,7 @@ import { EXAMS, ALL_DAYS } from './_exams.js';
 export const CLASSES = ['יב1', 'יב2', 'יב3', 'יב4'];
 export const REMIND_OPTIONS = [7, 3, 1];
 export const MAJORS = { eretz: 'ארץ', agri: 'חקלאות', bio: 'ביולוגיה', phys: 'פיזיקה', cs: 'מדעי המחשב', bees: 'כוורות' };
-const MAJOR_OF = { 'בגרות בארץ': 'eretz', 'סיור ארץ': 'eretz', 'חפירות ארכיאולוגיות מגמת ארץ': 'eretz', 'בגרות בחקלאות': 'agri', 'בגרות ביולוגיה': 'bio', 'בגרות ביולוגיה מעבדה': 'bio', 'בגרות בפיזיקה': 'phys', 'בגרות בפיזיקה מעבדה': 'phys', 'בגרות במדמח ושפות': 'cs', 'מבחן מחשבים': 'cs' };
+const MAJOR_OF = { 'בגרות בארץ': 'eretz', 'סיור ארץ': 'eretz', 'חפירות ארכיאולוגיות מגמת ארץ': 'eretz', 'בגרות בחקלאות': 'agri', 'בגרות ביולוגיה': 'bio', 'בגרות ביולוגיה מעבדה': 'bio', 'בגרות בפיזיקה': 'phys', 'בגרות בפיזיקה מעבדה': 'phys', 'בגרות במדמח ושפות': 'cs', 'מבחן מחשבים': 'cs', 'בגרות במדעי המחשב': 'cs', 'בגרות הגבר: מדעי המחשב': 'cs', 'בגרות הגבר: חקלאות': 'agri', 'בגרות הגבר: לימודי ארץ ישראל': 'eretz', 'מבחן מגמת ביולוגיה': 'bio' };
 export const majorOf = (t) => MAJOR_OF[t] || null;
 export const relevant = (i, cls, majors) => i.c.includes(cls) && (!majors || !majors.length || !majorOf(i.t) || majors.includes(majorOf(i.t)));
 export const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || 'aviya.nish@gmail.com').split(',').map((e) => e.trim().toLowerCase());

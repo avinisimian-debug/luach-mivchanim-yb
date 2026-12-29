@@ -551,7 +551,7 @@ footer.ft{max-width:1000px;margin:0 auto;padding:0 18px 40px;color:var(--faint);
 const CLASSES=['יב1','יב2','יב3','יב4'];
 const KIND={bagrut:'בגרות',mock:'מתכונת',exam:'מבחן',event:'אירוע'};
 const MAJORS={eretz:['ארץ','🗺️'],agri:['חקלאות','🌱'],bio:['ביולוגיה','🧬'],phys:['פיזיקה','⚛️'],cs:['מדעי המחשב','💻'],bees:['כוורות','🐝']};
-const MAJOR_OF={'בגרות בארץ':'eretz','סיור ארץ':'eretz','חפירות ארכיאולוגיות מגמת ארץ':'eretz','בגרות בחקלאות':'agri','בגרות ביולוגיה':'bio','בגרות ביולוגיה מעבדה':'bio','בגרות בפיזיקה':'phys','בגרות בפיזיקה מעבדה':'phys','בגרות במדמח ושפות':'cs','מבחן מחשבים':'cs'};
+const MAJOR_OF={'בגרות בארץ':'eretz','סיור ארץ':'eretz','חפירות ארכיאולוגיות מגמת ארץ':'eretz','בגרות בחקלאות':'agri','בגרות ביולוגיה':'bio','בגרות ביולוגיה מעבדה':'bio','בגרות בפיזיקה':'phys','בגרות בפיזיקה מעבדה':'phys','בגרות במדמח ושפות':'cs','מבחן מחשבים':'cs','בגרות במדעי המחשב':'cs','בגרות הגבר: מדעי המחשב':'cs','בגרות הגבר: חקלאות':'agri','בגרות הגבר: לימודי ארץ ישראל':'eretz','מבחן מגמת ביולוגיה':'bio'};
 const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const SITE=location.origin;
@@ -726,7 +726,7 @@ function startTicket(nx){
   tickL();timers.push(setInterval(tickL,1000));
 }
 function yearHtml(){
-  const start=dt('2026-09-01'),end=dt('2027-06-30'),span=end-start;
+  const start=dt('2026-09-01'),end=dt('2027-07-10'),span=end-start;
   const pos=s=>Math.max(0,Math.min(100,(dt(s)-start)/span*100));
   const now=Math.max(0,Math.min(100,(today-start)/span*100));
   const ticks=[];for(const d of DATA)for(const i of d.items)if((i.k==='bagrut'||i.k==='mock')&&forCls(i))ticks.push(`<i class="tk k-${i.k}${diff(d.d)<0?' past':''}" style="inset-inline-start:${pos(d.d)}%" title="${esc(i.t)} · ${pretty(d.d)}"></i>`);
